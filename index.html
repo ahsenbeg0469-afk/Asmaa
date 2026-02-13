@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Asma 💖</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap');
+
+body{
+margin:0;
+overflow:hidden;
+background:radial-gradient(circle at top,#14001a,#000010);
+color:white;
+font-family:'Poppins',sans-serif;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.fade{animation:fadeIn 1.2s ease;}
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.star{
+position:absolute;
+width:2px;height:2px;background:white;border-radius:50%;
+opacity:0.8;animation:twinkle 2s infinite alternate;
+}
+@keyframes twinkle{from{opacity:0.3;}to{opacity:1;}}
+
+#giftBox{
+font-size:85px;
+cursor:pointer;
+animation:float 2.5s infinite ease-in-out;
+}
+@keyframes float{
+0%{transform:translateY(0);}
+50%{transform:translateY(-12px);}
+100%{transform:translateY(0);}
+}
+
+.slide{display:none;flex-direction:column;align-items:center;text-align:center;}
+.active{display:flex;}
+
+h1{font-family:'Playfair Display',serif;color:#ffb3ec;}
+
+button{
+padding:12px 26px;margin:10px;border:none;border-radius:30px;
+cursor:pointer;background:linear-gradient(45deg,#ff66cc,#ff99dd);
+color:white;box-shadow:0 0 18px #ff66cc;transition:0.3s;
+}
+button:hover{transform:scale(1.12);}
+
+#noBtn{position:absolute;}
+
+#letter{
+display:none;
+position:fixed;
+background:white;
+color:#ff4da6;
+padding:25px;
+border-radius:20px;
+max-width:320px;
+text-align:center;
+box-shadow:0 0 25px pink;
+line-height:1.6;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="love.mp3" loop></audio>
+
+<div id="giftBox">🎁</div>
+
+<div class="slide" id="slide1">
+<h1>Before we begin… 💖</h1>
+<button onclick="startExperience()">Tap to start our song 🎶</button>
+</div>
+
+<div class="slide" id="slide2">
+<h1>Do you know I love you a lot? 💗</h1>
+<button onclick="nextSlide('slideCute1')">Yes 😌</button>
+<button onclick="nextSlide('slideCute1')">No 🙈</button>
+</div>
+
+<div class="slide" id="slideCute1">
+<h1>Who makes your heart smile the most? 😊</h1>
+<button onclick="nextSlide('slideCute2')">You 💖</button>
+<button onclick="nextSlide('slideCute2')">Obviously you 🙈</button>
+</div>
+
+<div class="slide" id="slideCute2">
+<h1>Do you promise to hold my hand forever? 🤝</h1>
+<button onclick="nextSlide('slideCute3')">Promise 💞</button>
+<button onclick="nextSlide('slideCute3')">Pakki promise 😌</button>
+</div>
+
+<div class="slide" id="slideCute3">
+<h1>Even on bad days… will you still love me? 🌧️❤️</h1>
+<button onclick="nextSlide('slideDeep1')">Always 💖</button>
+<button onclick="nextSlide('slideDeep1')">More than before 🥺</button>
+</div>
+
+<div class="slide" id="slideDeep1">
+<h1>If I hug you right now… would you let go? 🤍</h1>
+<button onclick="nextSlide('slideDeep2')">Never 🥺</button>
+<button onclick="nextSlide('slideDeep2')">Hold tighter 💞</button>
+</div>
+
+<div class="slide" id="slideDeep2">
+<h1>Are you ready to create a forever with me? ⏳❤️</h1>
+<button onclick="nextSlide('slideDeep3')">Forever 💖</button>
+<button onclick="nextSlide('slideDeep3')">Always 😌</button>
+</div>
+
+<div class="slide" id="slideDeep3">
+<h1>Can I call you mine… in every lifetime? ♾️</h1>
+<button onclick="nextSlide('slideDeep4')">I’m yours 💕</button>
+<button onclick="nextSlide('slideDeep4')">Every lifetime 💫</button>
+</div>
+
+<div class="slide" id="slideDeep4">
+<h1>When we’re old… will you still sit beside me? 👵🏻❤️</h1>
+<button onclick="nextSlide('slideFinalQ')">Till last breath 💖</button>
+<button onclick="nextSlide('slideFinalQ')">Always beside you 🥺</button>
+</div>
+
+<div class="slide" id="slideFinalQ">
+<h1>Will you be my Valentine? 💘</h1>
+<button onclick="yesClicked()">YESSS 💖</button>
+<button id="noBtn">No 😏</button>
+</div>
+
+<div class="slide" id="slideEnd">
+<h1>Forever Yours 💕</h1>
+<h2>Adnan ❤️ Asma</h2>
+</div>
+
+<div id="letter">
+<h2>💌 My Love Letter</h2>
+<p>
+Asma, my love… I love you very much.  
+These Valentines and special days are beautiful…  
+but I’m here to love you every single day  
+like the first day I fell in love with you.  
+
+I promise to stay beside you in every moment,  
+and I hope you feel the same way too.  
+
+I’ve forgotten how to live without you…  
+you’ve become such an important part of my life,  
+and I thank God for you every day.  
+
+I love you always…  
+muwahhh 💖  
+— Adnan
+</p>
+<button onclick="closeLetter()">Close 💕</button>
+</div>
+
+<script>
+for(let i=0;i<120;i++){
+let star=document.createElement("div");
+star.classList.add("star");
+star.style.top=Math.random()*100+"vh";
+star.style.left=Math.random()*100+"vw";
+star.style.animationDuration=(Math.random()*2+1)+"s";
+document.body.appendChild(star);
+}
+
+document.getElementById("giftBox").onclick=function(){
+this.innerText="💖";
+setTimeout(()=>{
+this.style.display="none";
+nextSlide('slide1');
+},800);
+};
+
+function startExperience(){
+document.getElementById("bgMusic").play();
+nextSlide('slide2');
+}
+
+function nextSlide(id){
+document.querySelectorAll(".slide").forEach(s=>{
+s.classList.remove("active","fade");
+});
+let el=document.getElementById(id);
+el.classList.add("active","fade");
+}
+
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",move);
+noBtn.addEventListener("touchstart",move);
+function move(){
+noBtn.style.left=Math.random()*80+"vw";
+noBtn.style.top=Math.random()*80+"vh";
+}
+
+function yesClicked(){
+nextSlide('slideEnd');
+setTimeout(()=>{
+document.getElementById("letter").style.display="block";
+},700);
+}
+
+function closeLetter(){
+document.getElementById("letter").style.display="none";
+}
+</script>
+
+</body>
+</html>
